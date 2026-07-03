@@ -2,11 +2,11 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-LOCAL_VALUES="$DIR/values.local.yaml"
+SENSITIVE_VALUES="$DIR/values.sensitive.yaml"
 
-if [[ ! -f "$LOCAL_VALUES" ]]; then
-  echo "Missing local sensitive values: $LOCAL_VALUES" >&2
-  echo "Copy Grafana Cloud credentials into values.local.yaml before deploying." >&2
+if [[ ! -f "$SENSITIVE_VALUES" ]]; then
+  echo "Missing sensitive values: $SENSITIVE_VALUES" >&2
+  echo "Copy Grafana Cloud credentials into values.sensitive.yaml before deploying." >&2
   exit 1
 fi
 
@@ -17,4 +17,4 @@ helm -n monitoring upgrade --install grafana-k8s-monitoring grafana/k8s-monitori
   --version 3.3.0 \
   --create-namespace \
   -f "$DIR/values.yaml" \
-  -f "$LOCAL_VALUES"
+  -f "$SENSITIVE_VALUES"
