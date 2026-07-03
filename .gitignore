@@ -5,6 +5,8 @@
 !.gitkeep
 
 *.sensitive.yaml
+*.sensitives.yaml
+*.local.yaml
 config.yaml
 !*.template
 datastore.yaml
