@@ -22,7 +22,9 @@ helm -n certificate upgrade -i alidns-webhook k8s/alidns-webhook/charts/alidns-w
     --set certManager.serviceAccountName=cert-manager-controller \
     --set certManager.namespace=namespace
 
-## 注册 ALIDNS KeySecret 到 Secret
+## 注册敏感 Secret（本地文件不入库，命名为 *.sensitive.yaml）
+# kubectl apply -f ./secrets/aliyuncs-registry-secret.sensitive.yaml
+# kubectl apply -f ./secrets/aliyuncs-dns-secret.sensitive.yaml
 
 ## 创建 Issuer
 kubectl apply -f ./cert-manager/clusterissuer.yaml
