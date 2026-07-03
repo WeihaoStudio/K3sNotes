@@ -2,11 +2,11 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-SENSITIVE_VALUES="$DIR/values.sensitive.yaml"
+SENSITIVE_VALUES="$DIR/values.production.sensitive.yaml"
 
 if [[ ! -f "$SENSITIVE_VALUES" ]]; then
   echo "Missing sensitive values: $SENSITIVE_VALUES" >&2
-  echo "Copy Grafana Cloud credentials into values.sensitive.yaml before deploying." >&2
+  echo "Copy Grafana Cloud credentials into values.production.sensitive.yaml before deploying." >&2
   exit 1
 fi
 
