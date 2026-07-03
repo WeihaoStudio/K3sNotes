@@ -1,0 +1,373 @@
+affinity:
+  nodeAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - preference:
+        matchExpressions:
+        - key: topology.kubernetes.io/zone
+          operator: In
+          values:
+          - hecs
+      weight: 1
+apisix:
+  admin:
+    allow:
+      ipList:
+      - "10.0.0.0/8"
+      - "192.168.0.0/16"
+    cors: true
+    credentials:
+      admin: edd1c9f034335f136f87ad84b625c8f1
+      secretName: ""
+      viewer: "4054f7cf07e344346cd3f287985e76a2"
+    enabled: true
+    externalIPs: []
+    ingress:
+      annotations: {}
+      enabled: false
+      hosts:
+      - host: apisix-admin.weihaostudio.com
+        paths:
+        - /apisix
+      tls: []
+    ip: "0.0.0.0"
+    port: 9180
+    servicePort: 9180
+    type: ClusterIP
+  customPlugins:
+    enabled: true
+    luaPath: "/opts/custom_plugins/?.lua"
+    plugins:
+    - attrs: {}
+      configMap:
+        mounts:
+        - key: asn_sequence.lua
+          path: /usr/local/apisix/apisix/plugins/asn_sequence.lua
+        - key: hormes-auth.lua
+          path: /usr/local/apisix/apisix/plugins/hormes-auth.lua
+        - key: jwt_parser.lua
+          path: /usr/local/apisix/apisix/plugins/jwt_parser.lua
+        name: hormes-apisix-plugins
+      name: hormes-auth
+  deployment:
+    certs:
+      cert: ""
+      cert_key: ""
+      certsSecret: ""
+      mTLSCACert: ""
+      mTLSCACertSecret: ""
+    controlPlane:
+      cert: ""
+      certKey: ""
+      certsSecret: ""
+      confServerPort: "9280"
+    dataPlane:
+      controlPlane:
+        host: []
+        prefix: /apisix
+        timeout: 30
+    mode: traditional
+    role: traditional
+  discovery:
+    enabled: false
+    registry: {}
+  dns:
+    resolvers:
+    - "127.0.0.1"
+    - "172.20.0.10"
+    - "114.114.114.114"
+    - "223.5.5.5"
+    - "1.1.1.1"
+    - "8.8.8.8"
+    timeout: 5
+    validity: 30
+  enableIPv6: false
+  enableServerTokens: true
+  extPlugin:
+    cmd:
+    - /path/to/apisix-plugin-runner/runner
+    - run
+    enabled: false
+  fullCustomConfig:
+    config: {}
+    enabled: false
+  luaModuleHook:
+    configMapRef:
+      mounts:
+      - key: ""
+        path: ""
+      name: ""
+    enabled: false
+    hookPoint: ""
+    luaPath: ""
+  nginx:
+    configurationSnippet:
+      httpAdmin: ""
+      httpEnd: ""
+      httpSrv: ""
+      httpStart: ""
+      main: ""
+      stream: ""
+    customLuaSharedDicts: []
+    enableCPUAffinity: true
+    envs: []
+    logs:
+      accessLog: /dev/stdout
+      accessLogFormat: "$remote_addr - $remote_user [$time_local] $http_host \\\"$request\\\" $status $body_bytes_sent $request_time \\\"$http_referer\\\" \\\"$http_user_agent\\\" $upstream_addr $upstream_status $upstream_response_time \\\"$upstream_scheme://$upstream_host$upstream_uri\\\""
+      accessLogFormatEscape: default
+      enableAccessLog: true
+      errorLog: /dev/stderr
+      errorLogLevel: warn
+    workerConnections: "10620"
+    workerProcesses: auto
+    workerRlimitNofile: "20480"
+  pluginAttrs: {}
+  plugins:
+  - real-ip
+  - ai
+  - client-control
+  - proxy-control
+  - request-id
+  - zipkin
+  - ext-plugin-pre-req
+  - fault-injection
+  - mocking
+  - serverless-pre-function
+  - cors
+  - ip-restriction
+  - ua-restriction
+  - referer-restriction
+  - csrf
+  - uri-blocker
+  - request-validation
+  - chaitin-waf
+  - openid-connect
+  - cas-auth
+  - authz-casbin
+  - authz-casdoor
+  - wolf-rbac
+  - ldap-auth
+  - hmac-auth
+  - basic-auth
+  - jwt-auth
+  - jwe-decrypt
+  - key-auth
+  - consumer-restriction
+  - attach-consumer-label
+  - forward-auth
+  - opa
+  - authz-keycloak
+  - proxy-cache
+  - body-transformer
+  - ai-prompt-template
+  - ai-prompt-decorator
+  - proxy-mirror
+  - proxy-rewrite
+  - workflow
+  - api-breaker
+  - limit-conn
+  - limit-count
+  - limit-req
+  - ai-proxy
+  - gzip
+  - server-info
+  - traffic-split
+  - redirect
+  - response-rewrite
+  - degraphql
+  - kafka-proxy
+  - grpc-transcode
+  - grpc-web
+  - http-dubbo
+  - public-api
+  - prometheus
+  - datadog
+  - loki-logger
+  - elasticsearch-logger
+  - echo
+  - loggly
+  - http-logger
+  - splunk-hec-logging
+  - skywalking-logger
+  - google-cloud-logging
+  - sls-logger
+  - tcp-logger
+  - kafka-logger
+  - rocketmq-logger
+  - syslog
+  - udp-logger
+  - file-logger
+  - clickhouse-logger
+  - tencent-cloud-cls
+  - inspect
+  - example-plugin
+  - aws-lambda
+  - azure-functions
+  - openwhisk
+  - openfunction
+  - serverless-post-function
+  - ext-plugin-post-req
+  - ext-plugin-post-resp
+  - hormes-auth
+  prometheus:
+    containerPort: 9091
+    enabled: true
+    metricPrefix: apisix_
+    path: /apisix/prometheus/metrics
+  router:
+    http: radixtree_host_uri
+  setIDFromPodUID: false
+  ssl:
+    additionalContainerPorts: []
+    certCAFilename: ""
+    containerPort: 443
+    enabled: true
+    existingCASecret: ""
+    http2:
+      enabled: true
+    sslProtocols: TLSv1.2 TLSv1.3
+  stream_plugins: []
+  vault:
+    enabled: false
+    host: ""
+    prefix: ""
+    timeout: 10
+    token: ""
+  wasm:
+    enabled: false
+    plugins: []
+autoscaling:
+  enabled: false
+  maxReplicas: 100
+  minReplicas: 1
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+  version: v2
+dashboard:
+  config:
+    authentication:
+      users:
+      - password: Lwh960621
+        username: admin
+    conf:
+      etcd:
+        endpoints:
+        - "apisix-etcd:2379"
+        password: null
+        prefix: /apisix
+        username: null
+  enabled: true
+  ingress:
+    annotations: {}
+    className: ""
+    enabled: false
+    hosts:
+    - host: apisix.weihaostudio.com
+      paths:
+      - /
+etcd:
+  auth:
+    rbac:
+      create: false
+      rootPassword: ""
+    tls:
+      certFilename: ""
+      certKeyFilename: ""
+      enabled: false
+      existingSecret: ""
+      sni: ""
+      verify: true
+  enabled: true
+  prefix: /apisix
+  replicaCount: 1
+  service:
+    port: 2379
+  timeout: 30
+externalEtcd:
+  existingSecret: ""
+  host:
+  - "http://etcd.host:2379"
+  password: ""
+  secretPasswordKey: etcd-root-password
+  user: root
+extraEnvVars: []
+extraInitContainers: []
+extraVolumeMounts: []
+extraVolumes: []
+fullnameOverride: ""
+global:
+  imagePullSecrets: []
+hostNetwork: false
+image:
+  pullPolicy: IfNotPresent
+  repository: registry.cn-shenzhen.aliyuncs.com/weihaostudio/apisix
+  tag: "3.5.0-debian"
+ingress:
+  annotations: {}
+  enabled: false
+  hosts:
+  - host: api.weihaostudio.com
+    paths:
+    - /
+  tls: []
+ingress-controller:
+  config:
+    apisix:
+      adminAPIVersion: v3
+      serviceNamespace: kube-system
+  enabled: true
+initContainer:
+  image: busybox
+  tag: 1.28
+metrics:
+  serviceMonitor:
+    annotations: {}
+    enabled: false
+    interval: "15s"
+    labels: {}
+    name: ""
+    namespace: ""
+nameOverride: ""
+nodeSelector: {}
+podAnnotations: {}
+podDisruptionBudget:
+  enabled: false
+  maxUnavailable: 1
+  minAvailable: "90%"
+podSecurityContext: {}
+priorityClassName: ""
+rbac:
+  create: false
+replicaCount: 1
+resources:
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
+  requests:
+    cpu: "200m"
+    memory: "256Mi"
+securityContext: {}
+service:
+  externalIPs:
+  - "10.0.20.2"
+  externalTrafficPolicy: Local
+  http:
+    additionalContainerPorts: []
+    containerPort: 80
+    enabled: true
+    servicePort: 80
+  labelsOverride: {}
+  stream:
+    enabled: false
+    tcp: []
+    udp: []
+  tls:
+    servicePort: 443
+  type: LoadBalancer
+serviceAccount:
+  annotations: {}
+  create: false
+  name: ""
+timezone: Asia/Shanghai
+tolerations: []
+updateStrategy: {}
+useDaemonSet: false
